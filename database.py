@@ -60,6 +60,21 @@ def get_all_tasks():
     connection.close()
     return tasks
 
+
+def get_task_by_id(task_id):
+    connection = create_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        "SELECT * FROM tasks WHERE id = ?",
+        (task_id,)
+    )
+
+    task = cursor.fetchone()
+
+    connection.close()
+    return task
+
 def search_tasks_by_title(keyword):
     connection = create_connection()
     cursor = connection.cursor()
@@ -149,23 +164,22 @@ def delete_tasks(task_id):
 
     connection.close()
 
-def update_task(task_id, new_title):
+
+def update_task(task_id, title, description, priority, due_date):
     connection = create_connection()
     cursor = connection.cursor()
 
-    cursor.execute (
-         "UPDATE tasks SET title = ? WHERE id = ?",
-         (new_title, task_id)
+    cursor.execute("""
+        UPDATE tasks
+        SET title = ?,
+            description = ?,
+            priority = ?,
+            due_date = ?
+        WHERE id = ?
+    """, (title, description, priority, due_date, task_id))
 
-    )
     connection.commit()
-
-    if cursor.rowcount > 0:
-         print("Task updated successfully!")
-    else:
-        print("Task ID not found!")
-
-    connection.close() 
+    connection.close()
 
 def complete_task(task_id):
     connection = create_connection()
