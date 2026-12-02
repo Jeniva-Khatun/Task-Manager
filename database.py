@@ -1,10 +1,17 @@
-
+import os
 import sqlite3
 
 
 #Connect to the database
 def create_connection():
-    connection = sqlite3.connect("data/tasks.db")
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    data_dir = os.path.join(base_dir, "data")
+
+    os.makedirs(data_dir, exist_ok=True)
+
+    database_path = os.path.join(data_dir, "tasks.db")
+
+    connection = sqlite3.connect(database_path)
     return connection
 
 
