@@ -1,6 +1,8 @@
 
 from flask import Flask, render_template, request, redirect, url_for
 from database import (
+    create_table,
+    add_due_date_column,
     get_all_tasks,
     insert_task,
     get_task_by_id,
@@ -10,6 +12,8 @@ from database import (
 )
 
 app = Flask(__name__)
+create_table()
+add_due_date_column()
 
 
 @app.route("/")
