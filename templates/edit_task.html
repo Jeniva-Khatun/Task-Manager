@@ -4,37 +4,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Task</title>
+    <title>Edit Task | Task Manager</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
 
-    <h1>Edit Task</h1>
+    <div class="container">
 
-    <form method="POST" action="{{ url_for('edit_task', task_id=task[0]) }}">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2>Task Manager</h2>
 
-        <label>Task Title</label>
-        <input type="text" name="title" value="{{ task[1] }}" required>
+            <nav>
+                <a href="{{ url_for('home') }}">Dashboard</a>
+                <a href="{{ url_for('home') }}">All Tasks</a>
+                <a href="{{ url_for('filter_tasks', status='Completed') }}">Completed</a>
+                <a href="{{ url_for('filter_tasks', status='Pending') }}">Pending</a>
+            </nav>
+        </aside>
 
-        <label>Description</label>
-        <textarea name="description">{{ task[2] }}</textarea>
+        <!-- Main Content -->
+        <main class="main-content">
 
-        <label>Priority</label>
-        <select name="priority" required>
-            <option value="High" {% if task[3] == 'High' %}selected{% endif %}>High</option>
-            <option value="Medium" {% if task[3] == 'Medium' %}selected{% endif %}>Medium</option>
-            <option value="Low" {% if task[3] == 'Low' %}selected{% endif %}>Low</option>
-        </select>
+            <header class="header">
+                <div>
+                    <h1>Update Task</h1>
+                    <p>Make changes to your existing task.</p>
+                </div>
+            </header>
 
-        <label>Due Date</label>
-        <input type="date" name="due_date" value="{{ task[5] or '' }}">
+            <!-- Form Card -->
+            <div class="form-card">
 
-        <button type="submit">Update Task</button>
+                <h2>Edit Task Details</h2>
+                <p class="form-description">Update the information below.</p>
 
-    </form>
+                <form method="POST"
+                      action="{{ url_for('edit_task', task_id=task[0]) }}">
 
-    <a href="{{ url_for('home') }}">Back to Dashboard</a>
+                    <div class="form-group">
+                        <label for="title">Task Title</label>
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            value="{{ task[1] }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea
+                            id="description"
+                            name="description"
+                        >{{ task[2] }}</textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="priority">Priority</label>
+                        <select id="priority" name="priority" required>
+                            <option value="High" {% if task[3] == 'High' %}selected{% endif %}>High</option>
+                            <option value="Medium" {% if task[3] == 'Medium' %}selected{% endif %}>Medium</option>
+                            <option value="Low" {% if task[3] == 'Low' %}selected{% endif %}>Low</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="due_date">Due Date</label>
+                        <input
+                            type="date"
+                            id="due_date"
+                            name="due_date"
+                            value="{{ task[5] or '' }}"
+                        >
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="save-button">
+                            Update Task
+                        </button>
+
+                        <a href="{{ url_for('home') }}" class="cancel-button">
+                            Cancel
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
 
 </body>
 </html>
